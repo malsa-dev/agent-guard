@@ -1,0 +1,31 @@
+{
+  "disabledRules": [],
+  "allowForceWithLease": false,
+  "protectedProcesses": ["obs64", "discord"],
+  "extraSecretPatterns": [
+    "(?:^|[\\\\/])vault\\.txt$"
+  ],
+  "allowReadPatterns": [
+    "fixtures[/\\\\]test\\.pem$"
+  ],
+  "customCommandRules": [
+    {
+      "id": "no-gradle-stop",
+      "pattern": "\\bgradlew?(?:\\.bat)?\\b[^\\n|;&]*\\s--stop\\b",
+      "reason": "Do not stop the shared Gradle daemon; other builds depend on it."
+    },
+    {
+      "id": "no-terraform-destroy",
+      "pattern": "\\bterraform\\s+destroy\\b",
+      "ignoreInSearch": true,
+      "reason": "Run `terraform destroy` manually after reviewing the plan."
+    }
+  ],
+  "customReadRules": [],
+  "docsCheck": {
+    "maxBytes": 3600,
+    "roots": [],
+    "files": [],
+    "ignorePaths": []
+  }
+}

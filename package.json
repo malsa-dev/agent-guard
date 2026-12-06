@@ -1,0 +1,50 @@
+{
+  "name": "@malsa-dev/agent-guard",
+  "version": "0.1.0",
+  "description": "Zero-dependency PreToolUse safety guardrail and instruction-file linter for Claude Code, Codex (AGENTS.md), and Antigravity (GEMINI.md).",
+  "type": "module",
+  "license": "MIT",
+  "author": "Malsa Dev <contact@malsastudio.kro.kr>",
+  "homepage": "https://github.com/malsa-dev/agent-guard#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/malsa-dev/agent-guard.git"
+  },
+  "bugs": {
+    "url": "https://github.com/malsa-dev/agent-guard/issues"
+  },
+  "keywords": [
+    "agents-md",
+    "claude-code",
+    "codex",
+    "antigravity",
+    "coding-agent",
+    "hooks",
+    "guardrails",
+    "pre-tool-use",
+    "linter",
+    "safety"
+  ],
+  "bin": {
+    "agent-guard": "./bin/agent-guard.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "docs/",
+    "examples/",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/rules.test.mjs test/hook.test.mjs test/docs-check.test.mjs test/cli.test.mjs",
+    "check:self": "node ./bin/agent-guard.mjs docs-check --root ./examples/minimal-AGENTS.md"
+  }
+}
