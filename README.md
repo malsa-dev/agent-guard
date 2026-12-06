@@ -1,5 +1,7 @@
 # agent-guard
 
+[![CI](https://github.com/malsa-dev/agent-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/malsa-dev/agent-guard/actions/workflows/ci.yml)
+
 **Prose is for judgment. Hooks are for invariants.**
 
 Zero-dependency `PreToolUse` guardrail and instruction-file linter for **`AGENTS.md` (Codex)**, **`CLAUDE.md` (Claude Code)**, and **`GEMINI.md` (Antigravity)**.
