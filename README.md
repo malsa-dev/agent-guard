@@ -8,7 +8,7 @@
 
 Zero-dependency `PreToolUse` guardrail and instruction-file linter for **`AGENTS.md` (Codex)**, **`CLAUDE.md` (Claude Code)**, and **`GEMINI.md` (Antigravity)**.
 
-https://github.com/user-attachments/assets/81d2dd09-2501-45cf-aa94-df55760ab820
+https://github.com/user-attachments/assets/1fb7f86b-5e45-4475-8b83-78f873734c73
 
 ---
 
