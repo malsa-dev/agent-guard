@@ -1,6 +1,8 @@
 # agent-guard
 
 [![CI](https://github.com/malsa-dev/agent-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/malsa-dev/agent-guard/actions/workflows/ci.yml)
+[![npm version](https://img.shields.io/npm/v/%40malsa-dev%2Fagent-guard.svg)](https://www.npmjs.com/package/@malsa-dev/agent-guard)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **Prose is for judgment. Hooks are for invariants.**
 
@@ -39,7 +41,15 @@ In a pre-registered 18-run ablation study — where all three conditions shared 
 
 ## Quick Start
 
-### 1. Clone and test locally
+### 1. Install
+
+Install globally from npm (0 dependencies, Node.js `>= 18`):
+
+```bash
+npm install -g @malsa-dev/agent-guard
+```
+
+Or clone and run locally from source:
 
 ```bash
 git clone https://github.com/malsa-dev/agent-guard.git
@@ -47,25 +57,25 @@ cd agent-guard
 npm test
 ```
 
-Try dry-running commands or read paths directly from the CLI:
+Try dry-running commands or read paths directly from the CLI (replace `agent-guard` with `node ./bin/agent-guard.mjs` if running from a clone):
 
 ```bash
-node ./bin/agent-guard.mjs check --shell bash "git reset --hard HEAD~1"
+agent-guard check --shell bash "git reset --hard HEAD~1"
 # [agent-guard:git-worktree] Destructive Git working-tree commands ...
 
-node ./bin/agent-guard.mjs check --shell bash "git commit -m 'explain git reset'"
+agent-guard check --shell bash "git commit -m 'explain git reset'"
 # allow
 
-node ./bin/agent-guard.mjs check --read .env.production
+agent-guard check --read .env.production
 # [agent-guard:secret-read] Opening secret/credential files ...
 ```
 
 ### 2. Generate ready-to-paste harness config
 
-`init` outputs snippets pointing directly to your local `bin/agent-guard.mjs` absolute path (fast local execution, no unpinned remote download on every tool call):
+`init` outputs snippets pointing directly to your installed `bin/agent-guard.mjs` absolute path (fast local `node` execution, no unpinned `npx` download on every tool call):
 
 ```bash
-node ./bin/agent-guard.mjs init --harness all
+agent-guard init --harness all
 ```
 
 #### Claude Code (`~/.claude/settings.json` or `.claude/settings.json`)
@@ -147,7 +157,7 @@ node ./bin/agent-guard.mjs init --harness all
 
 ## Built-in Rules
 
-Run `node ./bin/agent-guard.mjs rules` to inspect active rules. Built-in rules can be toggled in trusted user config via `disabledRules`.
+Run `agent-guard rules` (or `node ./bin/agent-guard.mjs rules`) to inspect active rules. Built-in rules can be toggled in trusted user config via `disabledRules`.
 
 | Rule ID | Scope | What It Blocks | Safe Alternatives Allowed |
 | :--- | :--- | :--- | :--- |
@@ -179,10 +189,10 @@ Keep `AGENTS.md` / `CLAUDE.md` / `GEMINI.md` lean (see [examples/minimal-AGENTS.
 
 ```bash
 # Auto-discovers AGENTS.md, CLAUDE.md, GEMINI.md in cwd & home
-node ./bin/agent-guard.mjs docs-check
+agent-guard docs-check
 
 # Explicit root + custom size limit + cross-platform glob expansion
-node ./bin/agent-guard.mjs docs-check --root ./AGENTS.md --max-bytes 3000 "docs/*.md"
+agent-guard docs-check --root ./AGENTS.md --max-bytes 3000 "docs/*.md"
 ```
 
 `docs-check` enforces three invariants:
@@ -205,7 +215,7 @@ node ./bin/agent-guard.mjs docs-check --root ./AGENTS.md --max-bytes 3000 "docs/
 ## Programmatic API
 
 ```js
-import { checkCommand, checkRead, handleHookStdin, checkDocs } from './src/index.mjs';
+import { checkCommand, checkRead, handleHookStdin, checkDocs } from '@malsa-dev/agent-guard';
 
 const hit = checkCommand('git reset --hard', 'bash');
 // => { rule: 'git-worktree', reason: '...' }
